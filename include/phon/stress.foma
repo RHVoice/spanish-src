@@ -31,7 +31,7 @@ define stresses [
 ] ; 
 
 define stresses2 
-stresses | [o0 u0]:[o1 u0] | [o0 i0]:[o1 i0] | [e0 i0]:[e1 i0] ; 
+stresses | [o0 u0]:[o1 u0] ; 
 define MonosylStress stresses -> || 
 # Monosyllables in spanish always have the stress in the only one vowel between first consonants, and last consonants.
 .#. (Consonant+) _ (Consonant+) (IVrbS|IVrbP) .#. ; 

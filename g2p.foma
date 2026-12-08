@@ -176,7 +176,6 @@ define WordStartRules
 # Matthew's rules:
 {pse} -> {se} || .#. _ ,, # seudo.
 {psi} -> {si} || .#. _ ,, # psicología, psiquiatra.
-[ch r i] -> [k r i] || .#. _ ,, # Christian, christina.
 r -> [rr] || .#. _, [l|n|s] _ ; # at the start: rato, rico, roma, all words starting r needs to be a RR sound. However, in words that contains l, n or s anywere, needs to be a rr sound, too. For example: alrededor, enredo, Desramar.
 
 define WordMidRules 
@@ -184,11 +183,6 @@ define WordMidRules
 [y|YAsVowel] -> TagYgriega || .#. _ .#. ; 
 
 define WordEndRules 
-# handling of closed vowel y to the end of word. Pley, soy, estoy, voy, hay, etc.
-[a YAsVowel] -> [a j] || _ (Consonant|modifier) .#. ,, # hay alguien aquí?
-[e YAsVowel] -> [e j] || _ (Consonant|modifier) .#. ,, # vacabuey, rey, ley.
-[o YAsVowel] -> [o j] || _ (Consonant|modifier) .#. ,, # voy, soy, estoy.
-[u YAsVowel] -> [u j] || _ (Consonant|modifier) .#. ,, # muy, cuy, Chuy, juyayay.
 # The following is especially for foreign words.
 [i n g] -> [i n] || _ .#. ,, 
 # now, when a words ends with c, convert to k.
@@ -258,12 +252,15 @@ define RenameConsonants
 YAsVowel @-> j || Consonant vocal _ Consonant ,, 
 zh @-> c ; 
 
-define Stage3 
-SpanishRules @-> ; 
-
-define ohiRule 
-# prohibamos, prohibido, prohibiciones, prohibición, prohibid, prohibida, etc.
-i0:j @-> || [o0 modifier] _ ; 
+define Stage3 [
+	# handling of closed vowel y inside a word. Pley / pleyto, etc.
+	[a YAsVowel] @-> [a j] || _ [(Consonant|modifier) .#.] , _ [Consonant+ [a|a1|e|e1|i|i1|o|o1|u|u1]] ,, 
+	[e YAsVowel] @-> [e j] || _ [(Consonant|modifier) .#.] , _ [Consonant+ [a|a1|e|e1|i|i1|o|o1|u|u1]] ,, 
+	[o YAsVowel] @-> [o j] || _ [(Consonant|modifier) .#.] , _ [Consonant+ [a|a1|e|e1|i|i1|o|o1|u|u1]] ,, 
+	[u YAsVowel] @-> [u j] || _ [(Consonant|modifier) .#.] , _ [Consonant+ [a|a1|e|e1|i|i1|o|o1|u|u1]] 
+] .o. [
+	SpanishRules @-> || _ 
+] ; 
 
 # adverbs
 source include/textproc/adverbs_exceptions.foma
@@ -295,7 +292,6 @@ WordStartRules .o.
 WordMidRules .o. 
 WordEndRules .o. 
 unstress .o. 
-ohiRule .o. 
 [modifier @-> 0] .o. 
 RenameConsonants .o. 
 [YAsVowel @-> i0] .o. 
