@@ -24,7 +24,6 @@ define vocal2 vocal - [j|w] ;
 define PhWord [Consonant|vocal] ; 
 define G2pTags [
 	TagYgriega | # Phoneme to spelled letter. Y must be y when alone in the utterance. We actuactually do this in the g2p pipeline, thus we know that this is not the best aproach, but using sentence-level tokenization instead.
-	MakeTag | # Word context.
 	Uns | # List of unstressed words which will be unstressed when thay are accompanied in the text, but stressed when it is alone in the utterance.
 	Uns2 | # List of unstressed words which will be unstressed anywhere, both accompanied and alone.
 	Con | # Conector.

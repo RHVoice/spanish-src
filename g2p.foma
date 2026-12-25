@@ -26,7 +26,6 @@ define WordTags
 [..] @-> Uns || .#. UnstressedWords _ .#. ,,
 [..] @-> Uns2 || .#. UnstressedWords2 _ .#. ,,
 [..] @-> Con || .#. Connectors _ .#. ,,
-{hace} @-> MakeTag || .#. _ .#. ,, # this is a special case we will need to handle latter for time reference to predict stress. "Hace unas horas", "hace mucho frío".
 [..] @-> IVrbS || .#. ImperativoAfirmativoSSingular _ .#. ,, # wordlist for singular imperative verbs.
 [..] @-> IVrbP || .#. ImperativoAfirmativoTPlural _ .#. ; # wordlist for plural imperative verbs.
 
