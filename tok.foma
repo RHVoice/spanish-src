@@ -36,6 +36,7 @@ define Word [Letter+ [Apos Letter+]*] | ExceptionalWord ;
 define Symbol \[Letter | Digit] ; 
 
 define Structure [[Symbol sym]|[Word word]|[Number num]|.#.] ; 
+define Structure2 [[Word word]|[Digit dig]|[Number num]|[Word lseq]] ; 
 
 define Stage1 
 Word @-> ... word || _ .#. | \Letter ,, 
@@ -89,9 +90,18 @@ word -> lseq || .#. _ , .#. GraphemeVowel _ Number ,,
 word -> graph || .#. SpecialVowel _ .#. ,, 
 sym -> graph || 
 [.#.|word|lseq] [%.|%/] _ [Word|LetterSequence] ,, 
-# Punctuation:
+# Symbols and punctuation:
+# Let's mark some pause and punctuation indicators, so users can notice it in writen text.
 [%,|%-] sym:"sym+postbreak" @-> || .#. _ .#. ,, 
-%, sym:"sym+postbreak" @-> || [[%}|%]|%”|%"|%»|%„] sym] _ ,, 
+
+[%(] sym:"sym+postbreak" @-> || [word|num|dig|lseq] _ ,, 
+
+%, sym:"sym+postbreak" @-> || 
+[[%}|%]|%”|%"|%»|%„|%)] sym] _ , 
+_ Structure2 ,, 
+
+[%)] sym:"graph" @-> || _ [Letter|Digit]+ ,, 
+# Exceptions:
 word -> 0 || 
 # Apple product names.
 {i} _ ExceptionalWord2 word , 
