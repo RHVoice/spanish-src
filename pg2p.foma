@@ -129,6 +129,11 @@ define alguna [algun a0] ;
 define algunas [algun a0 s] ; 
 define alguno [algun o0] ; 
 define algunos [algun o0 s] ; 
+# Otras, otros.
+define otr [o1 t r] ; 
+define otras [otr a0 s] ; 
+define otros [otr o0 s] ; 
+define SetOtros otras | otros ; 
 
 define IndefiniteArticle 
 # Algo, algún, ningún.
@@ -231,11 +236,11 @@ define sobreObject
 # We created the context structure for "bajo", "sobre" and other future words according to sentence. Now, let's create another context to improve spanish stress, according to sentence as well.
 define este [e0 s t e0]:[e1 s t e0] ; 
 define singularDemonstrative 
-# Now, we have: esta, este, ese, esa.
+# esta, este, ese, esa.
 [e0 s t a0]:[e1 s t a0] | este | [e0 s e0]:[e1 s e0] | [e0 s a0]:[e1 s a0] ; 
 
 define pluralDemonstrative 
-# We have estas, estos, esas, esos.
+# estas, estos, esas, esos.
 [e0 s t a0 s]:[e1 s t a0 s] | [e0 s t o0 s]:[e1 s t o0 s] | [e0 s a0 s]:[e1 s a0 s] | [e0 s o0 s]:[e1 s o0 s] ; 
 
 define singularAction 
@@ -313,12 +318,14 @@ WB _ %# PhoneticedNumber %# [HaceFemeninoPluralAction|HaceMasculinoPluralActionN
 singularDemonstrative -> || 
 WB _ Uns %# singularAction WB , # Ejemplo: esto supone...
 WB _ Uns %# [p w e1 dh [e0|a0]] WB , # Ejemplo: esto puede.
+WB _ Uns %# i0 (%# [algunas|algunos]) %# SetOtros WB , # Este y otros.
 WB [s i0 n Uns %# k e0 Uns2 %#] _ [Uns %# PhWord+ IVrbS] WB ,, # Ejemplo: sin que este (+ verbo imperativo). Sin que este escuche (tenemos un sugeto implícito que pudo haberse establecido en la oración anterior de un párrafo)
 
 # And we will apply the same rules for the plural demonstrative. Example.
 pluralDemonstrative -> || 
 WB _ Uns %# pluralAction WB , # estas son las bufandas que Mateo tegió.
 WB _ Uns %# [p w e1 dh [e0|a0] n] WB , # Siempre que estas puedan.
+WB _ Uns %# i0 (%# [algunas|algunos]) %# SetOtros WB , # Estos y otros.
 WB [s i0 n Uns %# k e0 Uns2 %#] _ [Uns %# PhWord+ IVrbP] WB ,, 
 
 [a0 y a0]:[a1 y a0] @-> || 

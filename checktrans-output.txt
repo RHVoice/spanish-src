@@ -260,20 +260,20 @@ pau a . y e1 r # g a s . t e1 # c j e n # m i1 l # d o1 . l a . r e s pau
 pau t o1 . m e # k w a n . t a s # k j e1 . r a pau 
 pau e n (prep) # k w a n . t o # p w e1 . dh a pau 
 pau k w a n . t a # m a1 s (conj) # m a . t e1 . r j a # s e (prp) # a1 . ll e pau l a (def) # e s . k u l . t u1 . r a # s e . r a1 (cop) # dh e (prep) # m a . y o1 r # rr o . bh u s . t e1 c pau 
-pau e s . t a (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
-pau e s . t a s (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
-pau e s . t a (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
-pau e s . t a s (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
-pau e s . t e (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
-pau e s . t e (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
-pau e s . t o s (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
-pau e s . t o s (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
-pau e . s a (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
-pau e . s a (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
-pau e . s a (dp) # i (uconj) # a l . g u1 . n a s # o1 . t r a s # m a1 s (conj) pau 
-pau e . s e (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
-pau e . s e (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
-pau e . s e (dp) # i (uconj) # a l . g u1 . n o s # o1 . t r o s # m a1 s (conj) pau 
+pau e1 s . t a (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
+pau e1 s . t a s (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
+pau e1 s . t a (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
+pau e1 s . t a s (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
+pau e1 s . t e (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
+pau e1 s . t e (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
+pau e1 s . t o s (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
+pau e1 s . t o s (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
+pau e1 . s a (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
+pau e1 . s a (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
+pau e1 . s a (dp) # i (uconj) # a l . g u1 . n a s # o1 . t r a s # m a1 s (conj) pau 
+pau e1 . s e (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
+pau e1 . s e (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
+pau e1 . s e (dp) # i (uconj) # a l . g u1 . n o s # o1 . t r o s # m a1 s (conj) pau 
 pau a . c e # a l . g u1 . n o s # i n s . t a1 n . t e s pau 
 pau a . c e # m u1 . ch o s # i n s . t a1 n . t e s pau 
 pau n o1 (prep) # a # n e . bh a1 . dh o # a . c e # m u1 . ch o pau 
