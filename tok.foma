@@ -89,6 +89,9 @@ word -> lseq || .#. _ , .#. GraphemeVowel _ Number ,,
 word -> graph || .#. SpecialVowel _ .#. ,, 
 sym -> graph || 
 [.#.|word|lseq] [%.|%/] _ [Word|LetterSequence] ,, 
+# Punctuation:
+[%,|%-] sym:"sym+postbreak" @-> || .#. _ .#. ,, 
+%, sym:"sym+postbreak" @-> || [[%}|%]|%”|%"|%»|%„] sym] _ ,, 
 word -> 0 || 
 # Apple product names.
 {i} _ ExceptionalWord2 word , 
