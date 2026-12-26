@@ -204,10 +204,17 @@ define SeparatePowerOfThousand(s) [..] -> s || Digit _ Digit^3 [\dec & \Digit] ;
 define ScaleOrDigit [Digit|PowerOfThousandSymbol] ; 
 
 define RemoveSilentGroups 
-%0^3 ths @-> 0 || [mlns|blns|tlns|qlns] ScaleOrDigit* _ ,, 
-%0^3 mlns @-> 0 || [blns|tlns|qlns] ScaleOrDigit* _ ,, 
-%0^3 blns @-> 0 || [tlns|qlns] ScaleOrDigit* _ ,, 
-%0^3 tlns @-> 0 || qlns ScaleOrDigit* _ ; 
+%0^3 ths @-> 0 || 
+[mlns|blns|tlns|qlns] ScaleOrDigit* _ ,, 
+
+%0^3 mlns @-> 0 || 
+[blns|tlns|qlns] ScaleOrDigit* %0^3 ths _ ,, 
+
+%0^3 blns @-> 0 || 
+[tlns|qlns] ScaleOrDigit* %0^3 ths _ ,, 
+
+%0^3 tlns @-> 0 || 
+qlns ScaleOrDigit* %0^3 ths _ ; 
 
 define SeparateHundreds 
 [..] -> hnd || 
