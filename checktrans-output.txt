@@ -279,3 +279,4 @@ pau e1 . s a (dp) # i (uconj) # a l . g u1 . n a s # o1 . t r a s # m a1 s (conj
 pau e1 . s e (dp) # i (uconj) # o1 . t r a s # m a1 s (conj) pau 
 pau e1 . s e (dp) # i (uconj) # o1 . t r o s # m a1 s (conj) pau 
 pau e1 . s e (dp) # i (uconj) # a l . g u1 . n o s # o1 . t r o s # m a1 s (conj) pau 
+pau e n . k w e1 n . t r e # e1 s . t e (dp) # i (uconj) # o1 . t r o s # p r o . dh u1 k . t o s # e n (prep) # n w e s . t r a (pos) # w e1 b pau 

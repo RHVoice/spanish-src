@@ -135,6 +135,11 @@ define otras [otr a0 s] ;
 define otros [otr o0 s] ; 
 define SetOtros otras | otros ; 
 
+define muchas [m u1 ch a0 s] ; 
+define muchisimas [m u0 ch i1 s i0 m a0 s] ; 
+define muchos [m u1 ch o0 s] ; 
+define muchisimos [m u0 ch i1 s i0 m o0 s] ; 
+
 define IndefiniteArticle 
 # Algo, algún, ningún.
 [a1 l g o0] | algun | [n i0 n g u1 n] ; 
@@ -157,7 +162,7 @@ define HaceFemeninoSingularAction
 define HaceFemeninoPlural 
 # Unas, algunas, muchas, muchísimas, pocas, poquitas, poquísimas, tantas, tantitas, tantísimas, bastantísimas.
 # Example: hace unas horas.
-[u0 n a0 s Uns] | algunas | [m u1 ch a0 s] | [m u0 ch i1 s i0 m a0 s] | [p o1 k a0 s] | [p o0 k i1 t a0 s] | [p o0 k i1 s i0 m a0 s] | [t a1 n t a0 s] | [t a0 n t i1 t a0 s] | [t a0 n t i1 s i m a0 s] |  [b a0 s t a0 n t i1 s i0 m a0 s] ; 
+[u0 n a0 s Uns] | algunas | muchas | muchisimas | [p o1 k a0 s] | [p o0 k i1 t a0 s] | [p o0 k i1 s i0 m a0 s] | [t a1 n t a0 s] | [t a0 n t i1 t a0 s] | [t a0 n t i1 s i m a0 s] |  [b a0 s t a0 n t i1 s i0 m a0 s] ; 
 
 define HaceFemeninoPluralAction 
 # Horas, semanas, décadas.
@@ -187,7 +192,7 @@ define HaceMasculinoSingularAction HaceMasculinoSingularActionTime | HaceMasculi
 
 define HaceMasculinoPlural 
 # unos, algunos, muchos, muchísimos, pocos, poquitos, poquísimos, tantos, tantitos, tantísimos, bastantísimos.
-[u0 n o0 s Uns] | algunos | [m u1 ch o0 s] | [m u0 ch i1 s i0 m o0 s] | [p o1 k o0 s] | [p o0 k i1 t o0 s] | [p o0 k i1 s i0 m o0 s] | [t a1 n t o0 s] | [t a0 n t i1 t o0 s] | [t a0 n t i1 s i0 m o0 s] | [b a0 s t a0 n t i1 s i0 m o0 s] ; 
+[u0 n o0 s Uns] | algunos | muchos | muchisimos | [p o1 k o0 s] | [p o0 k i1 t o0 s] | [p o0 k i1 s i0 m o0 s] | [t a1 n t o0 s] | [t a0 n t i1 t o0 s] | [t a0 n t i1 s i0 m o0 s] | [b a0 s t a0 n t i1 s i0 m o0 s] ; 
 
 define HaceMasculinoPluralAction 
 # To avoid confusion. This is the action that accompanies to complement.
@@ -234,14 +239,15 @@ define sobreObject
 # Un sobre, el sobre, ese sobre, este sobre, aquel sobre, mi sobre, tu sobre, su sobre (a paper object)
 [s o0 b r e0]: [s o1 b r e0] ; 
 # We created the context structure for "bajo", "sobre" and other future words according to sentence. Now, let's create another context to improve spanish stress, according to sentence as well.
-define este [e0 s t e0]:[e1 s t e0] ; 
+define este 
+[e0 s t e0]:[e1 s t e0] | [e0 s t e0 Uns]:[e1 s t e0] ; 
 define singularDemonstrative 
 # esta, este, ese, esa.
-[e0 s t a0]:[e1 s t a0] | este | [e0 s e0]:[e1 s e0] | [e0 s a0]:[e1 s a0] ; 
+[e0 s t a0 Uns]:[e1 s t a0] | este | [e0 s e0 Uns]:[e1 s e0] | [e0 s a0 Uns]:[e1 s a0] ; 
 
 define pluralDemonstrative 
 # estas, estos, esas, esos.
-[e0 s t a0 s]:[e1 s t a0 s] | [e0 s t o0 s]:[e1 s t o0 s] | [e0 s a0 s]:[e1 s a0 s] | [e0 s o0 s]:[e1 s o0 s] ; 
+[e0 s t a0 s Uns]:[e1 s t a0 s] | [e0 s t o0 s Uns]:[e1 s t o0 s] | [e0 s a0 s Uns]:[e1 s a0 s] | [e0 s o0 s Uns]:[e1 s o0 s] ; 
 
 define singularAction 
 # Es, tiene, posee, significa
@@ -316,17 +322,29 @@ WB _ %# PhoneticedNumber %# [HaceFemeninoPluralAction|HaceMasculinoPluralActionN
 
 # Also, we will stress demonstratives for es. For example: esta es, este es, ese es, esa es.
 singularDemonstrative -> || 
-WB _ Uns %# singularAction WB , # Ejemplo: esto supone...
-WB _ Uns %# [p w e1 dh [e0|a0]] WB , # Ejemplo: esto puede.
-WB _ Uns %# i0 (%# [algunas|algunos]) %# SetOtros WB , # Este y otros.
-WB [s i0 n Uns %# k e0 Uns2 %#] _ [Uns %# PhWord+ IVrbS] WB ,, # Ejemplo: sin que este (+ verbo imperativo). Sin que este escuche (tenemos un sugeto implícito que pudo haberse establecido en la oración anterior de un párrafo)
+# Actions:
+WB _ %# singularAction WB , # Ejemplo: esto supone...
+WB _ %# [p w e1 dh [e0|a0]] WB , # Ejemplo: esto puede.
+# Advertisement:
+WB _ %# i0 %# algunas %# otras WB , # Este y algunas otras.
+WB _ %# i0 %# algunos %# otros WB , # Este y algunos otros.
+WB _ %# i0 %# [algunas|algunos] WB , # Este y algunos.
+WB _ %# i0 %# [SetOtros|muchas|muchisimas|muchos|muchisimos|[m a1 s]] WB , # Este y otros.
+# Imperative verbs:
+WB [s i0 n Uns %# k e0 Uns2 %#] _ [%# PhWord+ IVrbS] WB ,, # Ejemplo: sin que este (+ verbo imperativo). Sin que este escuche (tenemos un sugeto implícito que pudo haberse establecido en la oración anterior de un párrafo)
 
 # And we will apply the same rules for the plural demonstrative. Example.
 pluralDemonstrative -> || 
-WB _ Uns %# pluralAction WB , # estas son las bufandas que Mateo tegió.
-WB _ Uns %# [p w e1 dh [e0|a0] n] WB , # Siempre que estas puedan.
-WB _ Uns %# i0 (%# [algunas|algunos]) %# SetOtros WB , # Estos y otros.
-WB [s i0 n Uns %# k e0 Uns2 %#] _ [Uns %# PhWord+ IVrbP] WB ,, 
+# Action:
+WB _ %# pluralAction WB , # estas son las bufandas que Mateo tegió.
+WB _ %# [p w e1 dh [e0|a0] n] WB , # Siempre que estas puedan.
+# Advertisement:
+WB _ %# i0 %# algunas %# otras WB , # Estos y algunas otras.
+WB _ %# i0 %# algunos %# otros WB , # Estas y algunos otros.
+WB _ %# i0 %# [algunas|algunos] WB , # Estos y algunos.
+WB _ %# i0 (%# [SetOtros|muchas|muchisimas|muchos|muchisimos]) %# [m a1 s] WB , # Estas y muchos más.
+# imperative verbs:
+WB [s i0 n Uns %# k e0 Uns2 %#] _ [%# PhWord+ IVrbP] WB ,, 
 
 [a0 y a0]:[a1 y a0] @-> || 
 WB [k w a0 n [d|t] o0 Uns] (%# y a1) (%# n o1) %# _ Uns \Past ,, 
